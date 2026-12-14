@@ -1,0 +1,13 @@
+{
+  "framework": null,
+  "rewrites": [
+    {
+      "source": "/api/rsvp",
+      "destination": "https://nrehqharpjphuwvijket.supabase.co/functions/v1/wedding-rsvp"
+    },
+    {
+      "source": "/api/rsvp-desk",
+      "destination": "https://nrehqharpjphuwvijket.supabase.co/functions/v1/wedding-rsvp-desk"
+    }
+  ]
+}

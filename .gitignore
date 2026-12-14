@@ -1,3 +1,6 @@
 _to_delete/
 .cursor/
+!.cursor/skills/
+!.cursor/skills/**
 .vscode/
+.env

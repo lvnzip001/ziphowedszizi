@@ -322,24 +322,6 @@
       window.addEventListener("pageshow", updateRsvpForm, { signal });
       updateRsvpForm();
 
-      // FormSubmit redirects here after accepting the standard form POST.
-      var currentUrl = new URL(window.location.href);
-      if (currentUrl.searchParams.get("rsvp") === "sent") {
-        var confirmation = document.querySelector("#rsvp-success");
-        currentUrl.searchParams.delete("rsvp");
-        window.history.replaceState(window.history.state, "", currentUrl.href);
-        confirmation.hidden = false;
-        confirmation.focus();
-
-        function clearRsvpConfirmation() {
-          confirmation.hidden = true;
-        }
-
-        window.addEventListener("pagehide", clearRsvpConfirmation, { once: true, signal });
-        document.addEventListener("visibilitychange", function () {
-          if (document.hidden) clearRsvpConfirmation();
-        }, { signal });
-      }
     }
   }
   /* Keep this player outside the replaceable page content. */
@@ -424,7 +406,7 @@
   // Same-document navigation keeps the audio playing through page changes.
   const weddingPaths = new Set([
     "/", "/index.html", "/schedule.html", "/dress-code.html",
-    "/travel.html", "/registry.html", "/faq.html", "/rsvp.html",
+    "/travel.html", "/registry.html", "/faq.html", "/rsvp.html", "/rsvp-desk.html",
   ]);
   if (window.navigation) {
     window.navigation.addEventListener("navigate", function (event) {

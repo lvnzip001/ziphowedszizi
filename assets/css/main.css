@@ -135,6 +135,12 @@ img { max-width: 100%; display: block; }
 .btn-elegant:hover { background: var(--gold); color: var(--white); border-color: var(--gold); }
 .btn-elegant.solid { background: var(--gold); color: var(--white); }
 .btn-elegant.solid:hover { background: var(--gold-dark); border-color: var(--gold-dark); }
+.btn-elegant.ghost {
+  padding: 0.65rem 1.25rem;
+  font-size: 0.72rem;
+  background: var(--ivory);
+}
+.btn-elegant.ghost:hover { color: var(--white); }
 /* A soft light sweep on hover — a quiet bit of shine instead of a flat color swap. */
 .btn-elegant::after {
   content: "";
@@ -395,19 +401,43 @@ html:has(.wedding-intro[open]) { overflow: hidden; }
   background: radial-gradient(ellipse at center, #422c21 0%, #221814 47%, #140f0e 78%);
   color: var(--ivory);
 }
-.intro-gate::before, .intro-gate::after {
-  content: "";
+.intro-ripples {
   position: absolute;
+  inset: 0;
   z-index: -1;
-  width: min(78vmin, 42rem);
-  aspect-ratio: 1;
-  border: 1px solid rgb(237 201 148 / 20%);
-  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
   pointer-events: none;
 }
-.intro-gate::after {
-  width: min(95vmin, 51rem);
-  border-color: rgb(237 201 148 / 9%);
+.intro-ripples span {
+  grid-area: 1 / 1;
+  width: min(94vmin, 50rem);
+  aspect-ratio: 1;
+  border: 1px solid rgb(237 201 148 / 36%);
+  border-top-color: rgb(248 222 180 / 48%);
+  border-bottom-color: rgb(237 201 148 / 27%);
+  border-radius: 50%;
+  box-shadow: 0 0 7px rgb(248 222 180 / 12%), inset 0 3px 6px rgb(25 15 12 / 25%);
+  opacity: 0.56;
+  transform: scale(0.56);
+}
+.intro-ripples span:nth-child(2) { transform: scale(0.86); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .intro-ripples span {
+    animation: wedding-water-ripple 12.6s -2.1s linear infinite;
+  }
+  .intro-ripples span:nth-child(2) { animation-delay: -8.4s; }
+  .intro-playing .intro-ripples span { animation-play-state: paused; }
+}
+@keyframes wedding-water-ripple {
+  0% { transform: scale(0.26); opacity: 0; }
+  7% { opacity: 0.62; }
+  24% { opacity: 0.88; }
+  62% { opacity: 0.67; }
+  77% { opacity: 0.48; }
+  84%, 100% { transform: scale(1); opacity: 0; }
 }
 .intro-gate-content {
   display: grid;
@@ -1242,14 +1272,116 @@ body.modal-open { overflow: hidden; }
 @media (max-width: 560px) { .two-col { grid-template-columns: 1fr; } }
 .form-submit { width: 100%; justify-content: center; margin-top: 0.5rem; }
 .form-submit:disabled { cursor: not-allowed; opacity: 0.55; }
-#rsvp-success {
+.rsvp-thankyou:not([hidden]) {
   background: var(--champagne-soft);
+  color: var(--espresso);
+  padding: 1.6rem 1.4rem;
+  border-radius: 10px;
+  margin: 0 0 1.4rem;
+  border: 1px solid var(--line);
+}
+.rsvp-thankyou-lead {
+  font-family: var(--font-display);
+  font-size: 1.35rem;
   color: var(--gold-dark);
   text-align: center;
-  padding: 1.2rem;
-  border-radius: 6px;
-  margin: 0 0 1.4rem;
+  margin: 0 0 1.2rem;
 }
+.rsvp-thankyou-card {
+  margin: 0;
+  display: grid;
+  gap: 0.65rem 1rem;
+  grid-template-columns: minmax(6rem, 8rem) 1fr;
+  font-size: 0.92rem;
+}
+.rsvp-thankyou-card dt {
+  margin: 0;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-size: 0.72rem;
+  color: var(--gold-dark);
+}
+.rsvp-thankyou-card dd {
+  margin: 0;
+  color: var(--espresso);
+}
+.rsvp-thankyou-note {
+  margin: 1.2rem 0 0;
+  text-align: center;
+  font-size: 0.85rem;
+  color: rgba(58, 46, 34, 0.72);
+}
+.rsvp-thankyou-again {
+  display: flex;
+  margin: 1rem auto 0;
+}
+
+.desk-intro {
+  text-align: center;
+  margin: 0 0 1.25rem;
+  color: rgba(58, 46, 34, 0.75);
+  font-size: 0.95rem;
+}
+.desk-panel { margin-top: 0; }
+.desk-login { max-width: 420px; }
+.desk-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+.desk-counts {
+  margin: 0;
+  font-size: 0.88rem;
+  color: rgba(58, 46, 34, 0.78);
+}
+.desk-toolbar-actions { display: flex; flex-wrap: wrap; gap: 0.55rem; }
+.desk-table-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--white);
+}
+.desk-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.88rem;
+}
+.desk-table th,
+.desk-table td {
+  padding: 0.85rem 1rem;
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 1px solid var(--line);
+}
+.desk-table th {
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--gold-dark);
+  background: var(--ivory);
+}
+.desk-table tr:last-child td { border-bottom: none; }
+.desk-menu { max-width: 16rem; }
+.desk-row-struck td {
+  text-decoration: line-through;
+  text-decoration-color: rgba(58, 46, 34, 0.45);
+  color: rgba(58, 46, 34, 0.55);
+}
+.desk-row-struck .desk-actions,
+.desk-row-struck .desk-toggle {
+  text-decoration: none;
+  color: var(--espresso);
+}
+.desk-empty {
+  text-align: center;
+  padding: 2rem 1rem !important;
+  color: rgba(58, 46, 34, 0.65);
+}
+.desk-toggle { white-space: nowrap; }
+.desk-page .header .navmenu { display: none; }
 
 /* Footer */
 .footer {
@@ -1403,3 +1535,23 @@ p.prose,
    part (sky, building) sits in the upper portion. */
 .obj-top { object-position: top; }
 .obj-couple { object-position: center 30%; }
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.rsvp-error:not([hidden]) {
+  margin: 0 0 1rem;
+  padding: 0.75rem 0.95rem;
+  background: rgba(120, 40, 40, 0.08);
+  color: #5c2b2b;
+  border-left: 3px solid #8b4545;
+}

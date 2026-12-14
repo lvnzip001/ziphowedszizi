@@ -1,0 +1,9 @@
+{
+  "name": "ziphowedszizi-wedding-site",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "serve": "node scripts/serve.mjs 4175",
+    "test:rsvp": "node scripts/test-rsvp-flow.mjs"
+  }
+}

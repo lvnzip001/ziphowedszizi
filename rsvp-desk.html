@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RSVP responses — Zipho &amp; Zizi</title>
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" type="image/x-icon" href="favicon.ico">
+  <link rel="stylesheet" href="assets/vendor/bootstrap-icons/bootstrap-icons.css">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link href="assets/css/main.css?v=wedding-rsvp-desk" rel="stylesheet">
+</head>
+<body class="desk-page">
+
+  <header id="header" class="header">
+    <div class="container-fluid">
+      <a href="index.html" class="logo"><img src="assets/img/icon-transparent-light.png" alt="" class="nav-brand-icon" width="470" height="425" aria-hidden="true"> <span>Zipho<span class="weds">weds</span>Zizi</span></a>
+    </div>
+  </header>
+
+  <main class="main">
+    <section class="page-hero">
+      <div class="container-narrow">
+        <p class="eyebrow">Couple desk</p>
+        <h1 style="margin-top:1rem;">RSVP responses</h1>
+        <p style="margin-top:1rem; color:rgba(58,46,34,0.75);">Private list for Zipho &amp; Zizi. Declined guests appear struck through. Use <strong>Cancel</strong> when an attending guest can no longer come.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container-narrow">
+        <p id="desk-intro" class="desk-intro">Enter the couple desk password to load responses.</p>
+        <form id="desk-login" class="rsvp-wrap desk-login" data-desk-login>
+          <div class="form-row">
+            <label for="desk-password">Password</label>
+            <input type="password" id="desk-password" name="password" autocomplete="current-password" required>
+          </div>
+          <button type="submit" class="btn-elegant solid form-submit">View responses</button>
+        </form>
+
+        <div id="desk-panel" class="desk-panel" hidden>
+          <div class="desk-toolbar">
+            <p id="desk-counts" class="desk-counts"></p>
+            <div class="desk-toolbar-actions">
+              <button type="button" id="desk-refresh" class="btn-elegant ghost">Refresh</button>
+              <button type="button" id="desk-signout" class="btn-elegant ghost">Sign out</button>
+            </div>
+          </div>
+          <p id="desk-status" role="status" hidden></p>
+          <div class="desk-table-wrap">
+            <table class="desk-table">
+              <thead>
+                <tr>
+                  <th scope="col">Guest</th>
+                  <th scope="col">Email</th>
+                  <th scope="col">Response</th>
+                  <th scope="col">Menu</th>
+                  <th scope="col">Dietary</th>
+                  <th scope="col">Action</th>
+                </tr>
+              </thead>
+              <tbody id="desk-rows"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p class="fine">RSVP desk · not linked from the guest site</p>
+    </div>
+  </footer>
+
+  <script>
+    document.querySelector('[data-desk-login]')?.addEventListener('submit', function (event) {
+      event.preventDefault();
+    }, { capture: true });
+  </script>
+  <script type="module" src="assets/js/rsvp-desk.mjs?v=3"></script>
+</body>
+</html>

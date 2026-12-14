@@ -29,10 +29,10 @@ your wedding website. Here's what's in here and what's left to finish.
   swap in your real registry and honeymoon-fund links.
 - **FAQs** (`faq.html`) — the "who do I contact" and RSVP-deadline answers are
   reasonable defaults; update with your real contact person and date.
-- **RSVP** (`rsvp.html`) — the form posts directly to [FormSubmit](https://formsubmit.co/).
-  The first test submission triggers an activation email for the couple.
-  After confirming the address, submit another test and check both the
-  couple's inbox and the guest email address entered on the form.
+- **RSVP** (`rsvp.html`) — responses are saved in Supabase (`wedding_rsvps`).
+  Local test: `npm run serve` and open http://127.0.0.1:4175/rsvp.html.
+  Production uses Vercel rewrite `/api/rsvp` → Edge Function `wedding-rsvp`.
+  View responses in the Supabase dashboard (Table Editor).
 
 ## Structure
 - `index.html` — home page (hero, countdown, wedding-schedule teaser, quick
