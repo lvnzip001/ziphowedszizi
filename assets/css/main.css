@@ -407,7 +407,10 @@ body.scrolled .header { padding: 0.9rem 0; }
 }
 @media (max-width: 640px) {
   .savedate-strip { gap: 0.35rem; }
-  .savedate-strip .photo .num { left: 0.25rem; }
+  .savedate-strip .photo .num {
+    left: 0.25rem;
+    bottom: 0.4rem;
+  }
 }
 
 .savedate-footer {
@@ -745,7 +748,7 @@ body.modal-open { overflow: hidden; }
 .modal-header .eyebrow { justify-content: center; display: inline-flex; }
 
 .modal-box.accommodation-card {
-  max-width: 25rem;
+  max-width: 39rem;
   padding: 1.4rem 1.25rem;
   background: var(--white);
   border: 1px solid var(--line);
@@ -762,13 +765,28 @@ body.modal-open { overflow: hidden; }
   font-size: 1.5rem;
   text-align: center;
 }
-.accommodation-card ol {
-  width: fit-content;
-  max-width: 100%;
-  margin: 0 auto;
-  padding-inline-start: 1.25rem;
-  color: rgba(58,46,34,0.72);
+.accommodation-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
   font-size: 0.95rem;
+}
+.accommodation-table th,
+.accommodation-table td {
+  padding: 0.6rem 0.5rem;
+  border-bottom: 1px solid var(--line);
+  vertical-align: top;
+}
+.accommodation-table thead { background: var(--champagne-soft); }
+.accommodation-table tbody th { font-weight: 500; overflow-wrap: anywhere; }
+.accommodation-table a { color: var(--gold-dark); text-decoration: underline; }
+.accommodation-table a[href^="tel:"] { white-space: nowrap; }
+.accommodation-table tbody tr:last-child > * { border-bottom: 0; }
+@media (max-width: 480px) {
+  .modal-box.accommodation-card { padding-inline: 0.9rem; }
+  .accommodation-table { font-size: 0.85rem; }
+  .accommodation-table th,
+  .accommodation-table td { padding-inline: 0.3rem; }
 }
 
 .registry-items { display: flex; flex-direction: column; gap: 1rem; }
@@ -886,15 +904,15 @@ body.modal-open { overflow: hidden; }
 .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; }
 @media (max-width: 560px) { .two-col { grid-template-columns: 1fr; } }
 .form-submit { width: 100%; justify-content: center; margin-top: 0.5rem; }
-#rsvp-success, #rsvp-error {
-  display: none;
+.form-submit:disabled { cursor: not-allowed; opacity: 0.55; }
+#rsvp-success {
+  background: var(--champagne-soft);
+  color: var(--gold-dark);
   text-align: center;
   padding: 1.2rem;
   border-radius: 6px;
-  margin-bottom: 1.4rem;
+  margin: 0 0 1.4rem;
 }
-#rsvp-success { background: var(--champagne-soft); color: var(--gold-dark); }
-#rsvp-error { background: #f6dede; color: #8a3b3b; }
 
 /* Footer */
 .footer {

@@ -14,17 +14,17 @@
   <meta property="og:type" content="website">
   <meta property="og:title" content="Travel &amp; Accommodation Details — Zipho &amp; Zizi">
   <meta property="og:description" content="Travel and accommodation information for out-of-town guests attending Zipho and Zizi's wedding.">
-  <meta property="og:image" content="https://example.com/assets/img/og-image.png">
-  <meta property="og:url" content="https://example.com/travel.html">
+  <meta property="og:image" content="https://ziphowedszizi.vercel.app/assets/img/og-image.png">
+  <meta property="og:url" content="https://ziphowedszizi.vercel.app/travel.html">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Travel &amp; Accommodation Details — Zipho &amp; Zizi">
   <meta name="twitter:description" content="Travel and accommodation information for out-of-town guests attending Zipho and Zizi's wedding.">
-  <meta name="twitter:image" content="https://example.com/assets/img/og-image.png">
+  <meta name="twitter:image" content="https://ziphowedszizi.vercel.app/assets/img/og-image.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Alex+Brush&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
   <link href="assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
-  <link href="assets/css/main.css?v=accommodation-card" rel="stylesheet">
+  <link href="assets/css/main.css?v=accommodation-table" rel="stylesheet">
 </head>
 <body>
 
@@ -118,11 +118,37 @@
     <div class="modal-box accommodation-card" role="dialog" aria-modal="true" aria-labelledby="accommodation-modal-title">
       <button type="button" class="modal-close" aria-label="Close">&times;</button>
       <h3 id="accommodation-modal-title">Nearby Midlands Meander accommodation</h3>
-      <ol>
-        <li>Curry’s Post Bed &amp; Breakfast</li>
-        <li>Far Away Place</li>
-        <li>Thatchings Bed and Breakfast</li>
-      </ol>
+      <table class="accommodation-table" aria-labelledby="accommodation-modal-title">
+        <thead>
+          <tr>
+            <th scope="col">Property</th>
+            <th scope="col">Phone</th>
+            <th scope="col">Website</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Rawdons Hotel &amp; Brewery</th>
+            <td><a href="tel:+27332666044">033 266 6044</a></td>
+            <td><a href="https://www.rawdons.co.za/" aria-label="Visit Rawdons Hotel and Brewery website">Visit website</a></td>
+          </tr>
+          <tr>
+            <th scope="row">Thatchings Bed and Breakfast</th>
+            <td><a href="tel:+27833296672">083 329 6672</a></td>
+            <td><a href="https://www.lekkeslaap.co.za/accommodation/thatchings-guest-house-and-conference-venue" aria-label="Booking page for Thatchings Bed and Breakfast">Booking page</a></td>
+          </tr>
+          <tr>
+            <th scope="row">Curry’s Post Bed &amp; Breakfast</th>
+            <td><a href="tel:+27815739161">081 573 9161</a></td>
+            <td><a href="https://curryspostbandb.co.za/accommodation/" aria-label="Visit Curry’s Post Bed and Breakfast website">Visit website</a></td>
+          </tr>
+          <tr>
+            <th scope="row">Far Away Place Winstone Farm</th>
+            <td><a href="tel:+27829009442">082 900 9442</a></td>
+            <td><a href="https://www.farawayplace.co.za/" aria-label="Visit Far Away Place website">Visit website</a></td>
+          </tr>
+        </tbody>
+      </table>
     </div>
   </div>
 

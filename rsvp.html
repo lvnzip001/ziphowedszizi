@@ -14,17 +14,17 @@
   <meta property="og:type" content="website">
   <meta property="og:title" content="RSVP — Zipho &amp; Zizi">
   <meta property="og:description" content="RSVP for Zipho and Zizi's wedding on 25 March 2027.">
-  <meta property="og:image" content="https://example.com/assets/img/og-image.png">
-  <meta property="og:url" content="https://example.com/rsvp.html">
+  <meta property="og:image" content="https://ziphowedszizi.vercel.app/assets/img/og-image.png">
+  <meta property="og:url" content="https://ziphowedszizi.vercel.app/rsvp.html">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="RSVP — Zipho &amp; Zizi">
   <meta name="twitter:description" content="RSVP for Zipho and Zizi's wedding on 25 March 2027.">
-  <meta name="twitter:image" content="https://example.com/assets/img/og-image.png">
+  <meta name="twitter:image" content="https://ziphowedszizi.vercel.app/assets/img/og-image.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Alex+Brush&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
   <link href="assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
-  <link href="assets/css/main.css" rel="stylesheet">
+  <link href="assets/css/main.css?v=rsvp-confirmation" rel="stylesheet">
 </head>
 <body>
 
@@ -62,49 +62,55 @@
           <img src="assets/img/gallery-1.jpg" alt="Zipho and Zizi" data-aos="fade-right">
           <div class="rsvp-wrap" data-aos="fade-left">
 
-          <div id="rsvp-success">
-            <i class="bi bi-check-circle" style="font-size:1.4rem; display:block; margin-bottom:0.4rem;"></i>
-            Thank you! Your RSVP has been received.
-          </div>
-          <div id="rsvp-error">
-            Something went wrong sending your RSVP — please try again, or reach out to us directly.
-          </div>
-
-          <!--
-            IMPORTANT — before this goes live:
-            Replace the form action below with your own Formspree endpoint
-            (sign up free at formspree.io, create a form, and paste the
-            "https://formspree.io/f/xxxxxxxx" URL here). See README-NOTES.md.
-          -->
-          <form id="rsvp-form" action="https://formspree.io/f/your-form-id" method="POST">
+          <p id="rsvp-success" role="status" tabindex="-1" hidden>Thank you for submitting your response.</p>
+          <form id="rsvp-form" action="https://formsubmit.co/ziphowedszizi@gmail.com" method="POST">
+            <input type="hidden" name="_subject" value="New wedding RSVP">
+            <input type="hidden" name="_autoresponse" value="Thank you for responding to our wedding invitation! Here is a copy of your RSVP. — Zipho &amp; Zizi">
+            <input type="hidden" name="_next" value="https://ziphowedszizi.vercel.app/rsvp.html?rsvp=sent">
             <div class="two-col">
               <div class="form-row">
                 <label for="full-name">Full name</label>
-                <input type="text" id="full-name" name="Full name" required>
+                <input type="text" id="full-name" name="Full name" pattern=".*\S.*" required>
               </div>
               <div class="form-row">
                 <label for="email">Email address</label>
-                <input type="email" id="email" name="Email" required>
+                <input type="email" id="email" name="email" required>
               </div>
             </div>
 
             <div class="form-row">
               <label for="attending">Will you be attending?</label>
               <select id="attending" name="Attending" required>
-                <option value="" disabled selected>Please choose one</option>
+                <option value="" selected>Please choose one</option>
                 <option value="yes">Joyfully accepts</option>
                 <option value="no">Regretfully declines</option>
               </select>
             </div>
 
-            <div class="form-row" id="guests-row">
-              <label for="guests">Number of guests (including you)</label>
-              <input type="number" id="guests" name="Number of guests" min="1" max="10" value="1">
+            <div id="rsvp-menu">
+              <div class="form-row">
+                <label for="starter">Please choose your starter</label>
+                <select id="starter" name="Starter" required>
+                  <option value="" selected>Please choose one</option>
+                  <option>Peri-Peri Free range chicken livers</option>
+                  <option>Spiced butternut &amp; carrot soup</option>
+                  <option>Cream of tomato soup</option>
+                </select>
+              </div>
+              <div class="form-row">
+                <label for="mains">Please choose your mains</label>
+                <select id="mains" name="Mains" required>
+                  <option value="" selected>Please choose one</option>
+                  <option>Baked lemon &amp; herb hake set on smashed butter potato, sautéed carrots and peas, sauce vierge grilled lemon.</option>
+                  <option>Lemon &amp; herb roasted chicken Ballantine set on cinnamon butternut purée, braised spinach, jacket new potato &amp; garlic jus.</option>
+                  <option>Braised lamb shoulder on parmesan mashed potato sautéed seasonal green vegetables, carrot puree, onion marmalade topped with jus.</option>
+                </select>
+              </div>
             </div>
 
             <div class="form-row">
               <label for="dietary">Dietary requirements or allergies</label>
-              <textarea id="dietary" name="Dietary requirements" rows="3" placeholder="e.g. vegetarian, nut allergy, none"></textarea>
+              <textarea id="dietary" name="Dietary requirements" rows="3" placeholder="e.g. vegetarian, nut allergy, none" required></textarea>
             </div>
 
             <div class="form-row">
@@ -151,6 +157,6 @@
   </footer>
 
   <a href="#" class="scroll-top"><i class="bi bi-arrow-up"></i></a>
-  <script src="assets/js/main.js"></script>
+  <script src="assets/js/main.js?v=rsvp-live-return"></script>
 </body>
 </html>

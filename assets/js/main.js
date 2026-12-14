@@ -151,53 +151,6 @@
   startCountdown();
 
   /* -------------------------------------------------
-     RSVP form submission (Formspree-compatible AJAX)
-     Update the form's action= URL in rsvp.html with
-     your own Formspree endpoint before going live.
-     ------------------------------------------------- */
-  var rsvpForm = document.querySelector("#rsvp-form");
-  if (rsvpForm) {
-    rsvpForm.addEventListener("submit", function (e) {
-      e.preventDefault();
-      var successBox = document.querySelector("#rsvp-success");
-      var errorBox = document.querySelector("#rsvp-error");
-      var submitBtn = rsvpForm.querySelector('button[type="submit"]');
-      var originalLabel = submitBtn ? submitBtn.textContent : "";
-
-      if (successBox) successBox.style.display = "none";
-      if (errorBox) errorBox.style.display = "none";
-      if (submitBtn) {
-        submitBtn.textContent = "Sending...";
-        submitBtn.disabled = true;
-      }
-
-      fetch(rsvpForm.action, {
-        method: "POST",
-        body: new FormData(rsvpForm),
-        headers: { Accept: "application/json" },
-      })
-        .then(function (response) {
-          if (response.ok) {
-            if (successBox) successBox.style.display = "block";
-            rsvpForm.reset();
-          } else {
-            if (errorBox) errorBox.style.display = "block";
-          }
-        })
-        .catch(function () {
-          if (errorBox) errorBox.style.display = "block";
-        })
-        .finally(function () {
-          if (submitBtn) {
-            submitBtn.textContent = originalLabel;
-            submitBtn.disabled = false;
-          }
-          window.scrollTo({ top: rsvpForm.offsetTop - 140, behavior: "smooth" });
-        });
-    });
-  }
-
-  /* -------------------------------------------------
      Modals (Registry / Honeymoon Fund) — generic enough to reuse for
      any future modal: just add a trigger with data-modal-target="id"
      pointing at a .modal-overlay with that id.
@@ -248,14 +201,46 @@
     }
   });
 
-  /* Conditional guest-count field for RSVP */
-  var attendingSelect = document.querySelector("#attending");
-  var guestsRow = document.querySelector("#guests-row");
-  if (attendingSelect && guestsRow) {
-    function toggleGuestsRow() {
-      guestsRow.style.display = attendingSelect.value === "yes" ? "block" : "none";
+  /* RSVP field visibility and validation */
+  var rsvpForm = document.querySelector("#rsvp-form");
+  if (rsvpForm) {
+    var attendingSelect = rsvpForm.querySelector("#attending");
+    var rsvpMenu = rsvpForm.querySelector("#rsvp-menu");
+    var menuChoices = rsvpMenu.querySelectorAll("select");
+    var dietary = rsvpForm.querySelector("#dietary");
+    var submitButton = rsvpForm.querySelector(".form-submit");
+
+    function updateRsvpForm() {
+      var declining = attendingSelect.value === "no";
+      rsvpMenu.hidden = declining;
+      menuChoices.forEach(function (choice) {
+        choice.disabled = declining;
+      });
+      dietary.setCustomValidity(dietary.value.trim() ? "" : "Enter your dietary requirements or type none.");
+      submitButton.disabled = !rsvpForm.matches(":valid");
     }
-    attendingSelect.addEventListener("change", toggleGuestsRow);
-    toggleGuestsRow();
+    rsvpForm.addEventListener("input", updateRsvpForm);
+    rsvpForm.addEventListener("change", updateRsvpForm);
+    window.addEventListener("pageshow", updateRsvpForm);
+    updateRsvpForm();
+
+    // FormSubmit redirects here after accepting the standard form POST.
+    var currentUrl = new URL(window.location.href);
+    if (currentUrl.searchParams.get("rsvp") === "sent") {
+      var confirmation = document.querySelector("#rsvp-success");
+      currentUrl.searchParams.delete("rsvp");
+      window.history.replaceState(window.history.state, "", currentUrl.href);
+      confirmation.hidden = false;
+      confirmation.focus();
+
+      function clearRsvpConfirmation() {
+        confirmation.hidden = true;
+      }
+
+      window.addEventListener("pagehide", clearRsvpConfirmation, { once: true });
+      document.addEventListener("visibilitychange", function () {
+        if (document.hidden) clearRsvpConfirmation();
+      });
+    }
   }
 })();

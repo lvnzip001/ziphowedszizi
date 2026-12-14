@@ -29,10 +29,10 @@ your wedding website. Here's what's in here and what's left to finish.
   swap in your real registry and honeymoon-fund links.
 - **FAQs** (`faq.html`) — the "who do I contact" and RSVP-deadline answers are
   reasonable defaults; update with your real contact person and date.
-- **RSVP** (`rsvp.html`) — **before this goes live**, sign up free at
-  [formspree.io](https://formspree.io), create a form, and replace
-  `https://formspree.io/f/your-form-id` in the `<form action="...">` line with
-  your real endpoint. Until you do that, submissions won't go anywhere.
+- **RSVP** (`rsvp.html`) — the form posts directly to [FormSubmit](https://formsubmit.co/).
+  The first test submission triggers an activation email for the couple.
+  After confirming the address, submit another test and check both the
+  couple's inbox and the guest email address entered on the form.
 
 ## Structure
 - `index.html` — home page (hero, countdown, wedding-schedule teaser, quick
@@ -48,7 +48,7 @@ your wedding website. Here's what's in here and what's left to finish.
 - `assets/css/main.css` — the whole design system (colors, type, layout,
   modal, page-banner-photo, palette-swatches) in one file.
 - `assets/js/main.js` — countdown timer, mobile nav, scroll animations, modal
-  open/close, FAQ accordion, and the RSVP form's submit handling.
+  open/close, FAQ accordion, and the RSVP form's attendance-dependent fields.
 - `assets/vendor/` — AOS (scroll animation) and Bootstrap Icons, carried over
   from the original template.
 
