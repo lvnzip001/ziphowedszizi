@@ -93,9 +93,9 @@
 
   /* -------------------------------------------------
      Countdown timer to the wedding day
-     Edit WEDDING_DATE below if the date changes.
+     Edit WEDDING_DATE below if the ceremony date or time changes.
      ------------------------------------------------- */
-  var WEDDING_DATE = "2027-03-25T14:00:00";
+  var WEDDING_DATE = "2027-03-25T11:30:00+02:00";
 
   function startCountdown() {
     var el = document.querySelector("[data-countdown]");

@@ -24,7 +24,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Alex+Brush&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
   <link href="assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
-  <link href="assets/css/main.css" rel="stylesheet">
+  <link href="assets/css/main.css?v=accommodation-card" rel="stylesheet">
 </head>
 <body>
 
@@ -75,14 +75,14 @@
             </div>
           </div>
           <div class="card">
-            <div class="icon"><i class="bi bi-building"></i></div>
-            <h3>Where to stay</h3>
-            <p class="prose">Brahman Hills itself offers on-site hotel rooms and self-catering villas — a lovely option if you'd like to stay right where the celebration is. We'll add a shortlist of nearby Midlands Meander accommodation here too.</p>
-          </div>
-          <div class="card">
             <div class="icon"><i class="bi bi-car-front"></i></div>
             <h3>Getting around</h3>
-            <p class="prose">The venue is rural, so a car is recommended — on-site parking is available. Notes on shuttles or rideshare availability to follow.</p>
+            <p class="prose">The venue is rural, so a car is recommended — on-site parking is available.</p>
+          </div>
+          <div class="card">
+            <div class="icon"><i class="bi bi-building"></i></div>
+            <h3>Where to stay</h3>
+            <p class="prose">Brahman Hills itself offers on-site hotel rooms and self-catering villas — a lovely option if you'd like to stay right where the celebration is. Guests can email the venue at <a href="mailto:ZiphoWedsZizi@brahmanhills.co.za" style="color:var(--gold-dark); text-decoration:underline;">ZiphoWedsZizi@brahmanhills.co.za</a> to book accommodation. We have also added a shortlist of nearby Midlands Meander accommodation <a href="#accommodation-modal" data-modal-target="accommodation-modal" aria-haspopup="dialog" aria-controls="accommodation-modal" style="color:var(--gold-dark); text-decoration:underline;">here</a>.</p>
           </div>
         </div>
       </div>
@@ -113,6 +113,18 @@
       <p class="fine">Made with love for our wedding day.</p>
     </div>
   </footer>
+
+  <div class="modal-overlay" id="accommodation-modal" aria-hidden="true">
+    <div class="modal-box accommodation-card" role="dialog" aria-modal="true" aria-labelledby="accommodation-modal-title">
+      <button type="button" class="modal-close" aria-label="Close">&times;</button>
+      <h3 id="accommodation-modal-title">Nearby Midlands Meander accommodation</h3>
+      <ol>
+        <li>Curry’s Post Bed &amp; Breakfast</li>
+        <li>Far Away Place</li>
+        <li>Thatchings Bed and Breakfast</li>
+      </ol>
+    </div>
+  </div>
 
   <a href="#" class="scroll-top"><i class="bi bi-arrow-up"></i></a>
   <script src="assets/js/main.js"></script>
