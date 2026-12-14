@@ -207,8 +207,7 @@
     var weddingIntro = document.querySelector(".wedding-intro");
     if (weddingIntro && weddingIntro.showModal && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       try {
-        if (!sessionStorage.getItem("wedding-story-seen")) {
-          sessionStorage.setItem("wedding-story-seen", "1");
+        if (!sessionStorage.getItem("wedding-premiere-seen")) {
           var introScenes = Array.from(weddingIntro.querySelectorAll(".intro-scene"));
           var sceneStarts = introScenes.map(function (scene) { return Number(scene.dataset.start); });
           var introDuration = Number(weddingIntro.dataset.duration);
@@ -216,13 +215,18 @@
           var introFadeStart = introDuration - introFadeDuration;
           weddingIntro.style.setProperty("--intro-duration", introDuration + "ms");
           weddingIntro.style.setProperty("--intro-fade-duration", introFadeDuration + "ms");
+          introScenes.forEach(function (scene, index) {
+            var nextStart = sceneStarts[index + 1] ?? introDuration;
+            scene.style.setProperty("--shot-duration", nextStart - sceneStarts[index] + "ms");
+          });
           weddingIntro.querySelectorAll("img[data-src]").forEach(function (photo) {
             photo.decoding = "async";
             photo.src = photo.dataset.src;
           });
+          soundtrack.preload = "metadata";
           weddingIntro.showModal();
 
-          var introStarted = performance.now();
+          var introStarted;
           var introSlide = 0;
           var introTimer;
           function updateIntro() {
@@ -256,14 +260,34 @@
             var nextCue = sceneStarts[upcomingScene] ?? (isEnding ? introDuration : introFadeStart);
             introTimer = window.setTimeout(updateIntro, nextCue - elapsed);
           }
-          document.addEventListener("visibilitychange", updateIntro, { signal });
-          updateIntro();
-          weddingIntro.querySelector("[data-intro-skip]").addEventListener("click", function () {
-            weddingIntro.close();
-          }, { signal });
+          weddingIntro.querySelector("[data-intro-start]").addEventListener("click", function () {
+            soundtrack.currentTime = 0;
+            setWeddingSound(true);
+            introStarted = performance.now();
+            var film = weddingIntro.querySelector(".wedding-intro-photos");
+            film.inert = false;
+            film.removeAttribute("aria-hidden");
+            weddingIntro.classList.add("intro-playing");
+            weddingIntro.querySelector(".wedding-intro-controls [data-intro-skip]").focus();
+            var gate = weddingIntro.querySelector(".intro-gate");
+            gate.inert = true;
+            gate.setAttribute("aria-hidden", "true");
+            document.addEventListener("visibilitychange", updateIntro, { signal });
+            updateIntro();
+          }, { once: true, signal });
+          weddingIntro.querySelectorAll("[data-intro-skip]").forEach(function (button) {
+            button.addEventListener("click", function () {
+              weddingIntro.close();
+            }, { signal });
+          });
           weddingIntro.addEventListener("close", function () {
             window.clearTimeout(introTimer);
             document.removeEventListener("visibilitychange", updateIntro);
+            try {
+              sessionStorage.setItem("wedding-premiere-seen", "1");
+            } catch {
+              // A future visit can show the welcome again if storage is blocked.
+            }
           }, { once: true, signal });
           signal.addEventListener("abort", function () {
             window.clearTimeout(introTimer);
@@ -358,11 +382,8 @@
     soundtrack.play().catch(updateSoundControls);
   }
 
-  soundtrack.addEventListener("playing", updateSoundControls);
-  soundtrack.addEventListener("pause", updateSoundControls);
-  document.addEventListener("click", function (event) {
-    if (!event.target.closest("[data-wedding-sound]")) return;
-    soundOff = !soundtrack.paused;
+  function setWeddingSound(enabled) {
+    soundOff = !enabled;
     try {
       sessionStorage.setItem("wedding-sound-off", String(soundOff));
     } catch {
@@ -370,6 +391,18 @@
     }
     if (soundOff) soundtrack.pause();
     else playWeddingSound();
+  }
+
+  function resumeWeddingSound() {
+    if (!soundOff && !document.querySelector(".wedding-intro[open]:not(.intro-playing)")) {
+      playWeddingSound();
+    }
+  }
+
+  soundtrack.addEventListener("playing", updateSoundControls);
+  soundtrack.addEventListener("pause", updateSoundControls);
+  document.addEventListener("click", function (event) {
+    if (event.target.closest("[data-wedding-sound]")) setWeddingSound(soundtrack.paused);
   });
   window.addEventListener("pagehide", function () {
     try {
@@ -380,13 +413,13 @@
     soundtrack.pause();
   });
   window.addEventListener("pageshow", function (event) {
-    if (event.persisted && !soundOff) playWeddingSound();
+    if (event.persisted) resumeWeddingSound();
   });
 
   let pageController = new AbortController();
   initializePage(pageController.signal);
   updateSoundControls();
-  if (!soundOff) playWeddingSound();
+  resumeWeddingSound();
 
   // Same-document navigation keeps the audio playing through page changes.
   const weddingPaths = new Set([

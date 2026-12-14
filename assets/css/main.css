@@ -385,7 +385,94 @@ html:has(.wedding-intro[open]) { overflow: hidden; }
 .wedding-intro.intro-ending::backdrop {
   animation: wedding-film-out var(--intro-fade-duration) ease-in both;
 }
-.wedding-intro-photos { position: absolute; inset: 0; overflow: hidden; }
+.intro-gate {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  overflow: auto;
+  isolation: isolate;
+  background: radial-gradient(ellipse at center, #422c21 0%, #221814 47%, #140f0e 78%);
+  color: var(--ivory);
+}
+.intro-gate::before, .intro-gate::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  width: min(78vmin, 42rem);
+  aspect-ratio: 1;
+  border: 1px solid rgb(237 201 148 / 20%);
+  border-radius: 50%;
+  pointer-events: none;
+}
+.intro-gate::after {
+  width: min(95vmin, 51rem);
+  border-color: rgb(237 201 148 / 9%);
+}
+.intro-gate-content {
+  display: grid;
+  grid-template-rows: 1fr auto 1fr;
+  justify-items: center;
+  gap: clamp(0.8rem, 3vh, 2rem);
+  min-height: 100%;
+  width: 100%;
+  padding: 1rem;
+  text-align: center;
+}
+.intro-gate-title { align-self: end; }
+.intro-gate-names {
+  margin: 0 0 0.5rem;
+  font: 500 clamp(2.8rem, 9vw, 6.5rem)/0.92 var(--font-display);
+}
+.intro-gate-names em { font: inherit; font-family: var(--font-script); color: #edc994; }
+.intro-gate time {
+  color: #edc994;
+  font-size: 0.75rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+.intro-enter {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  min-width: min(14rem, 100%);
+  min-height: 3.5rem;
+  padding: 0.75rem 1.6rem;
+  border: 1px solid #f6e1bd;
+  border-radius: 999px;
+  background: #f3dbb5;
+  color: #241912;
+  font: 600 1rem/1.2 var(--font-body);
+  cursor: pointer;
+  transition: background-color 200ms ease, box-shadow 200ms ease;
+}
+.intro-enter:hover { background: var(--ivory); box-shadow: 0 0 2rem rgb(237 201 148 / 30%); }
+.intro-enter:focus-visible, .intro-gate-skip:focus-visible {
+  outline: 2px solid var(--ivory);
+  outline-offset: 5px;
+}
+.intro-gate-options p { margin: 0 0 0.25rem; color: #e5cdae; font-size: 0.85rem; }
+.intro-gate-skip {
+  padding: 0.5rem 0.75rem;
+  border: 0;
+  background: transparent;
+  color: var(--ivory);
+  font: 400 0.85rem var(--font-body);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  cursor: pointer;
+}
+.intro-playing .intro-gate-content { animation: wedding-film-out 400ms ease-out both; }
+.wedding-intro-photos { position: absolute; inset: 0; z-index: 1; overflow: hidden; opacity: 0; }
+.intro-playing .wedding-intro-photos {
+  opacity: 1;
+  animation: wedding-film-iris 1.5s cubic-bezier(.65,0,.3,1) both;
+}
+@keyframes wedding-film-iris {
+  from { clip-path: circle(0 at 50% 50%); }
+  to { clip-path: circle(150% at 50% 50%); }
+}
 .intro-scene {
   --film-focus: 50% 45%;
   --film-transition: wedding-film-dissolve;
@@ -407,7 +494,7 @@ html:has(.wedding-intro[open]) { overflow: hidden; }
   background: linear-gradient(to top, rgb(22 15 12 / 88%), rgb(22 15 12 / 35%) 28%, transparent 57%);
   pointer-events: none;
 }
-.intro-scene > img, .intro-safari-frames img {
+.intro-scene > img, .intro-pair-frames img {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -416,12 +503,12 @@ html:has(.wedding-intro[open]) { overflow: hidden; }
   object-position: var(--film-focus);
 }
 .intro-scene.intro-previous, .intro-scene.intro-current { visibility: visible; }
-.intro-scene.intro-current {
+.intro-playing .intro-scene.intro-current {
   z-index: 1;
   animation: var(--film-transition) 900ms cubic-bezier(.2,.65,.25,1) both;
 }
-.intro-scene.intro-current img, .intro-scene.intro-previous img {
-  animation: wedding-film-drift 5.6s cubic-bezier(.2,.45,.3,1) both;
+.intro-playing .intro-scene.intro-current img, .intro-scene.intro-previous img {
+  animation: wedding-film-drift var(--shot-duration) cubic-bezier(.2,.45,.3,1) both;
 }
 .intro-scene figcaption {
   position: relative;
@@ -431,7 +518,7 @@ html:has(.wedding-intro[open]) { overflow: hidden; }
   color: var(--ivory);
   text-shadow: 0 3px 24px rgb(22 15 12 / 75%);
 }
-.intro-current figcaption { animation: wedding-film-type 700ms 240ms ease-out both; }
+.intro-playing .intro-current figcaption { animation: wedding-film-type 700ms 240ms ease-out both; }
 .intro-previous figcaption { animation: wedding-film-out 250ms ease-out both; }
 .intro-scene figcaption :is(span, time) {
   display: block;
@@ -462,16 +549,17 @@ html:has(.wedding-intro[open]) { overflow: hidden; }
   font-size: clamp(3.1rem, 8.5vw, 8.5rem);
   white-space: nowrap;
 }
-.intro-opening figcaption em {
-  color: #edc994;
-  font-family: var(--font-script);
-  font-weight: 400;
-}
+.intro-playing .intro-opening figcaption { animation-delay: 850ms; }
 
-.intro-outing {
-  --film-focus: 50% 37%;
+.intro-rugby {
+  --film-focus: 50% 65%;
   --film-from: scale(1.1) translateX(-1.5%);
   --film-to: scale(1.03);
+}
+.intro-quad {
+  --film-focus: 50% 60%;
+  --film-from: scale(1.13);
+  --film-to: scale(1.01);
 }
 .intro-desert {
   --film-focus: 52% 58%;
@@ -481,20 +569,22 @@ html:has(.wedding-intro[open]) { overflow: hidden; }
 .intro-safari {
   --film-transition: wedding-film-aperture;
 }
-.intro-safari-frames {
+.intro-pair-frames {
   position: absolute;
   inset: 0;
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: clamp(3px, 0.6vw, 8px);
 }
-.intro-safari-frames > div { position: relative; overflow: hidden; }
-.intro-safari-frames > :first-child { --film-focus: 50% 54%; }
-.intro-safari-frames > :last-child {
-  --film-focus: 50% 47%;
+.intro-pair-frames > div { position: relative; overflow: hidden; }
+.intro-pair-frames > :first-child { --film-focus: 50% 54%; }
+.intro-pair-frames > :last-child {
+  --film-focus: 50% 51%;
   --film-from: scale(1.11);
   --film-to: scale(1.02);
 }
+.intro-scenic .intro-pair-frames > :last-child { --film-focus: 50% 67%; }
+.intro-weddings { --film-transition: wedding-film-aperture; }
 .intro-proposal { --film-focus: 50% 57%; }
 .intro-proposal.intro-current::before {
   content: "";
@@ -547,6 +637,7 @@ html:has(.wedding-intro[open]) { overflow: hidden; }
   justify-content: flex-end;
   gap: 0.5rem;
 }
+.wedding-intro:not(.intro-playing) :is(.wedding-intro-controls, .intro-progress) { visibility: hidden; }
 .wedding-intro-controls .btn-elegant {
   padding: 0.65rem 0.95rem;
   border-color: rgb(251 248 243 / 60%);
@@ -566,7 +657,7 @@ html:has(.wedding-intro[open]) { overflow: hidden; }
   height: 2px;
   background: rgb(251 248 243 / 25%);
 }
-.intro-progress::after {
+.intro-playing .intro-progress::after {
   content: "";
   display: block;
   height: 100%;
@@ -589,7 +680,7 @@ html:has(.wedding-intro[open]) { overflow: hidden; }
   .intro-opening figcaption strong { font-size: clamp(3rem, 13vw, 5rem); }
   .intro-proposal > img { height: 75%; object-fit: contain; }
   .intro-proposal { --film-to: scale(1.06); }
-  .intro-safari-frames {
+  .intro-pair-frames {
     top: 44%;
     bottom: auto;
     height: min(60vh, 70vw);
