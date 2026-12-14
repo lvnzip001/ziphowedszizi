@@ -367,6 +367,252 @@ body.scrolled .header { padding: 0.9rem 0; }
   letter-spacing: 0;
 }
 
+html:has(.wedding-intro[open]) { overflow: hidden; }
+.wedding-intro {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: #181210;
+}
+.wedding-intro::backdrop { background: #181210; }
+.wedding-intro.intro-ending,
+.wedding-intro.intro-ending::backdrop {
+  animation: wedding-film-out var(--intro-fade-duration) ease-in both;
+}
+.wedding-intro-photos { position: absolute; inset: 0; overflow: hidden; }
+.intro-scene {
+  --film-focus: 50% 45%;
+  --film-transition: wedding-film-dissolve;
+  --film-from: scale(1.02);
+  --film-to: scale(1.12);
+  position: absolute;
+  inset: 0;
+  display: grid;
+  align-items: end;
+  overflow: hidden;
+  margin: 0;
+  visibility: hidden;
+  background: #181210;
+}
+.intro-scene::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgb(22 15 12 / 88%), rgb(22 15 12 / 35%) 28%, transparent 57%);
+  pointer-events: none;
+}
+.intro-scene > img, .intro-safari-frames img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: var(--film-focus);
+}
+.intro-scene.intro-previous, .intro-scene.intro-current { visibility: visible; }
+.intro-scene.intro-current {
+  z-index: 1;
+  animation: var(--film-transition) 900ms cubic-bezier(.2,.65,.25,1) both;
+}
+.intro-scene.intro-current img, .intro-scene.intro-previous img {
+  animation: wedding-film-drift 5.6s cubic-bezier(.2,.45,.3,1) both;
+}
+.intro-scene figcaption {
+  position: relative;
+  z-index: 1;
+  width: min(100%, 54rem);
+  padding: 0 0 max(6rem, 15vh) clamp(1.5rem, 8vw, 8rem);
+  color: var(--ivory);
+  text-shadow: 0 3px 24px rgb(22 15 12 / 75%);
+}
+.intro-current figcaption { animation: wedding-film-type 700ms 240ms ease-out both; }
+.intro-previous figcaption { animation: wedding-film-out 250ms ease-out both; }
+.intro-scene figcaption :is(span, time) {
+  display: block;
+  margin-bottom: 0.65rem;
+  color: #f2ddbb;
+  font-size: 0.8rem;
+  font-weight: 500;
+  letter-spacing: 0.23em;
+  text-transform: uppercase;
+}
+.intro-scene figcaption strong { font: 500 clamp(2.5rem, 5.8vw, 5.8rem)/0.99 var(--font-display); }
+
+.intro-opening {
+  --film-focus: 53% 44%;
+  --film-from: scale(1.13) translateX(1.5%);
+  --film-to: scale(1.02) translateX(0);
+  align-items: center;
+}
+.intro-opening > img { left: 24%; width: 76%; }
+.intro-opening::after {
+  background:
+    linear-gradient(90deg, #181210 23%, rgb(24 18 16 / 80%) 36%, rgb(24 18 16 / 27%) 62%, transparent 83%),
+    linear-gradient(0deg, rgb(24 18 16 / 56%), transparent 30%);
+}
+.intro-opening figcaption { padding-bottom: 0; }
+.intro-opening figcaption span { margin-bottom: 1rem; }
+.intro-opening figcaption strong {
+  font-size: clamp(3.1rem, 8.5vw, 8.5rem);
+  white-space: nowrap;
+}
+.intro-opening figcaption em {
+  color: #edc994;
+  font-family: var(--font-script);
+  font-weight: 400;
+}
+
+.intro-outing {
+  --film-focus: 50% 37%;
+  --film-from: scale(1.1) translateX(-1.5%);
+  --film-to: scale(1.03);
+}
+.intro-desert {
+  --film-focus: 52% 58%;
+  --film-from: scale(1.04);
+  --film-to: scale(1.13) translateX(-1.5%);
+}
+.intro-safari {
+  --film-transition: wedding-film-aperture;
+}
+.intro-safari-frames {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(3px, 0.6vw, 8px);
+}
+.intro-safari-frames > div { position: relative; overflow: hidden; }
+.intro-safari-frames > :first-child { --film-focus: 50% 54%; }
+.intro-safari-frames > :last-child {
+  --film-focus: 50% 47%;
+  --film-from: scale(1.11);
+  --film-to: scale(1.02);
+}
+.intro-proposal { --film-focus: 50% 57%; }
+.intro-proposal.intro-current::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background: radial-gradient(ellipse at 15% 50%, #ffcd95, transparent 65%);
+  animation: wedding-film-light 950ms ease-out both;
+  pointer-events: none;
+}
+.intro-ring { --film-focus: 50% 55%; }
+.intro-venue, .intro-chapel {
+  --film-from: scale(1.07);
+  --film-to: scale(1.18) translateY(1.5%);
+}
+.intro-chapel { --film-focus: 50% 48%; }
+.intro-finale {
+  --film-focus: 50% 40%;
+  --film-from: scale(1.14);
+  --film-to: scale(1.02);
+}
+
+@keyframes wedding-film-dissolve { from { opacity: 0; } }
+@keyframes wedding-film-aperture {
+  from { clip-path: inset(0 50%); }
+  to { clip-path: inset(0); }
+}
+@keyframes wedding-film-drift {
+  from { transform: var(--film-from); }
+  to { transform: var(--film-to); }
+}
+@keyframes wedding-film-type {
+  from { opacity: 0; transform: translateY(0.6rem); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes wedding-film-light {
+  0%, 100% { opacity: 0; }
+  28% { opacity: 0.36; }
+}
+@keyframes wedding-film-out { to { opacity: 0; } }
+
+.wedding-intro-controls {
+  position: absolute;
+  z-index: 3;
+  right: max(1rem, env(safe-area-inset-right));
+  bottom: calc(1.25rem + env(safe-area-inset-bottom));
+  left: max(1rem, env(safe-area-inset-left));
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0.5rem;
+}
+.wedding-intro-controls .btn-elegant {
+  padding: 0.65rem 0.95rem;
+  border-color: rgb(251 248 243 / 60%);
+  background: rgb(24 18 16 / 75%);
+  color: var(--ivory);
+}
+.wedding-intro-controls .btn-elegant:is(:hover, :focus-visible) {
+  background: var(--ivory);
+  color: var(--charcoal);
+}
+.intro-progress {
+  position: absolute;
+  z-index: 3;
+  right: max(1rem, env(safe-area-inset-right));
+  bottom: calc(0.65rem + env(safe-area-inset-bottom));
+  left: max(1rem, env(safe-area-inset-left));
+  height: 2px;
+  background: rgb(251 248 243 / 25%);
+}
+.intro-progress::after {
+  content: "";
+  display: block;
+  height: 100%;
+  transform-origin: left;
+  background: #edc994;
+  animation: wedding-film-progress var(--intro-duration) linear both;
+}
+@keyframes wedding-film-progress { from { transform: scaleX(0); } }
+
+@media (max-width: 640px) and (orientation: portrait) {
+  .intro-scene figcaption {
+    padding: 0 1.25rem calc(6rem + env(safe-area-inset-bottom));
+    text-align: center;
+  }
+  .intro-opening { align-items: end; --film-focus: 50% 50%; }
+  .intro-opening > img { left: 0; width: 100%; }
+  .intro-opening::after {
+    background: linear-gradient(0deg, rgb(24 18 16 / 96%), rgb(24 18 16 / 48%) 31%, transparent 57%);
+  }
+  .intro-opening figcaption strong { font-size: clamp(3rem, 13vw, 5rem); }
+  .intro-proposal > img { height: 75%; object-fit: contain; }
+  .intro-proposal { --film-to: scale(1.06); }
+  .intro-safari-frames {
+    top: 44%;
+    bottom: auto;
+    height: min(60vh, 70vw);
+    transform: translateY(-50%);
+  }
+  .wedding-intro-controls { justify-content: center; }
+}
+.wedding-home-sound {
+  position: fixed;
+  right: 1.25rem;
+  bottom: calc(4.5rem + env(safe-area-inset-bottom));
+  z-index: 10;
+  width: 3rem;
+  height: 3rem;
+  justify-content: center;
+  padding: 0;
+  border-radius: 50%;
+  font-size: 1.2rem;
+  line-height: 1;
+  letter-spacing: 0;
+}
+body:has(.wedding-intro[open]) .wedding-home-sound { display: none; }
+
 .savedate-strip {
   max-width: 1160px;
   margin: 2.6rem auto 0;

@@ -31,7 +31,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Alex+Brush&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
 
   <link href="assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
-  <link href="assets/css/main.css?v=mobile-date-strip" rel="stylesheet">
+  <link href="assets/css/main.css?v=wedding-story-final" rel="stylesheet">
 </head>
 
 <body class="home-page">
@@ -54,6 +54,61 @@
       </nav>
     </div>
   </header>
+
+  <dialog class="wedding-intro" aria-label="Zipho and Zizi wedding slideshow" data-duration="35000">
+    <div class="wedding-intro-photos">
+      <figure class="intro-scene intro-opening intro-current" data-start="0">
+        <img data-src="assets/img/story-banner.jpg" alt="Zipho and Zizi walking hand in hand across the dunes at sunset" fetchpriority="high">
+        <figcaption>
+          <span>Our story</span>
+          <strong>Zipho <em>&amp;</em> Zizi</strong>
+        </figcaption>
+      </figure>
+      <figure class="intro-scene intro-outing" data-start="4500" aria-hidden="true" inert>
+        <img data-src="assets/img/Slideshow/outing.webp" alt="Zizi laughing beside Zipho on a sunny outing">
+        <figcaption><strong>It’s always been easy to laugh with you.</strong></figcaption>
+      </figure>
+      <figure class="intro-scene intro-desert" data-start="8000" aria-hidden="true" inert>
+        <img data-src="assets/img/Slideshow/gallery-2.jpg" alt="Zipho and Zizi watching the sunset in the desert">
+        <figcaption><strong>And easy to get a little lost.</strong></figcaption>
+      </figure>
+      <figure class="intro-scene intro-safari" data-start="11500" aria-hidden="true" inert>
+        <div class="intro-safari-frames">
+          <div><img data-src="assets/img/Slideshow/safari-drive.webp" alt="Zipho and Zizi beside a safari vehicle"></div>
+          <div><img data-src="assets/img/Slideshow/safari-dinner.webp" alt="The couple at a candlelit dinner outdoors"></div>
+        </div>
+        <figcaption><strong>From game drives to candlelight.</strong></figcaption>
+      </figure>
+      <figure class="intro-scene intro-proposal" data-start="16500" aria-hidden="true" inert>
+        <img data-src="assets/img/Slideshow/proposal-night.webp" alt="Zipho and Zizi surrounded by roses, balloons and the lights of the proposal">
+        <figcaption><strong>Then came the easiest yes.</strong></figcaption>
+      </figure>
+      <figure class="intro-scene intro-ring" data-start="21500" aria-hidden="true" inert>
+        <img data-src="assets/img/Slideshow/gallery-4.jpg" alt="Zizi’s engagement ring">
+        <figcaption><strong>We’re getting married.</strong></figcaption>
+      </figure>
+      <figure class="intro-scene intro-venue" data-start="24500" aria-hidden="true" inert>
+        <img data-src="assets/img/Slideshow/brahman-hills.webp" alt="Brahman Hills gardens and venue">
+        <figcaption><span>Nottingham Road</span><strong>Brahman Hills</strong></figcaption>
+      </figure>
+      <figure class="intro-scene intro-chapel" data-start="27500" aria-hidden="true" inert>
+        <img data-src="assets/img/Slideshow/venue-brahman-hills-chapel.jpg" alt="The garden path leading to the Lake House Chapel at Brahman Hills">
+        <figcaption><span>Lake House Chapel</span><strong>Where we’ll say “I do.”</strong></figcaption>
+      </figure>
+      <figure class="intro-scene intro-finale" data-start="31000" aria-hidden="true" inert>
+        <img data-src="assets/img/Slideshow/story-1.jpg" alt="Zipho and Zizi seated together">
+        <figcaption>
+          <time datetime="2027-03-25">25 March 2027</time>
+          <strong>Come celebrate with us.</strong>
+        </figcaption>
+      </figure>
+    </div>
+    <div class="wedding-intro-controls">
+      <button type="button" class="btn-elegant solid" data-wedding-sound>Sound on</button>
+      <button type="button" class="btn-elegant solid" data-intro-skip autofocus>Skip intro</button>
+    </div>
+    <div class="intro-progress" aria-hidden="true"></div>
+  </dialog>
 
   <main class="main">
 
@@ -190,6 +245,6 @@
 
   <a href="#" class="scroll-top"><i class="bi bi-arrow-up"></i></a>
 
-  <script src="assets/js/main.js"></script>
+  <script src="assets/js/main.js?v=wedding-story"></script>
 </body>
 </html>
