@@ -24,7 +24,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Alex+Brush&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
   <link href="assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
-  <link href="assets/css/main.css?v=wedding-two-ripples" rel="stylesheet">
+  <link href="assets/css/main.css?v=wedding-rsvp-layout" rel="stylesheet">
 </head>
 <body>
 
@@ -58,25 +58,21 @@
 
     <section class="section">
       <div class="container">
-        <div class="split">
-          <img src="assets/img/gallery-1.jpg" alt="Zipho and Zizi" data-aos="fade-right">
+        <div class="split split-rsvp">
           <div class="rsvp-wrap" data-aos="fade-left">
 
           <div id="rsvp-success" class="rsvp-thankyou" role="status" tabindex="-1" hidden></div>
           <p id="rsvp-error" class="rsvp-error" role="alert" tabindex="-1" hidden></p>
           <form id="rsvp-form" action="#" method="post" data-rsvp-form>
-            <div class="visually-hidden" aria-hidden="true">
-              <label for="website">Website</label>
-              <input type="text" id="website" name="website" tabindex="-1" autocomplete="off">
-            </div>
+            <input type="text" class="rsvp-honeypot" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
             <div class="two-col">
               <div class="form-row">
                 <label for="full-name">Full name</label>
                 <input type="text" id="full-name" name="Full name" pattern=".*\S.*" required>
               </div>
               <div class="form-row">
-                <label for="email">Email address</label>
-                <input type="email" id="email" name="email" required>
+                <label for="cellphone">Cellphone number</label>
+                <input type="tel" id="cellphone" name="cellphone" required autocomplete="tel" inputmode="tel" placeholder="e.g. 082 123 4567" maxlength="32">
               </div>
             </div>
 
@@ -110,7 +106,7 @@
               </div>
             </div>
 
-            <div class="form-row">
+            <div id="rsvp-dietary-wrap" class="form-row">
               <label for="dietary">Dietary requirements or allergies</label>
               <textarea id="dietary" name="Dietary requirements" rows="3" placeholder="e.g. vegetarian, nut allergy, none" required></textarea>
             </div>
@@ -123,6 +119,7 @@
             <button type="submit" class="btn-elegant solid form-submit">Send RSVP</button>
           </form>
           </div>
+          <img src="assets/img/gallery-1.jpg" alt="Zipho and Zizi" data-aos="fade-right">
         </div>
 
         <div class="info-grid rsvp-policy-grid">
@@ -164,7 +161,7 @@
       event.preventDefault();
     }, { capture: true });
   </script>
-  <script src="assets/js/main.js?v=wedding-premiere"></script>
-  <script type="module" src="assets/js/rsvp.mjs?v=3"></script>
+  <script src="assets/js/main.js?v=wedding-rsvp-cellphone"></script>
+  <script type="module" src="assets/js/rsvp.mjs?v=4"></script>
 </body>
 </html>

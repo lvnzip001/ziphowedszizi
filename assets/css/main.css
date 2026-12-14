@@ -861,6 +861,19 @@ body:has(.wedding-intro[open]) .wedding-home-sound { display: none; }
 }
 @media (max-width: 900px) { .split { grid-template-columns: 1fr; gap: 2.2rem; } }
 .split img { border-radius: 6px; width: 100%; height: 100%; object-fit: cover; max-height: 620px; }
+/* RSVP: form first on narrow screens; photo left on desktop */
+@media (min-width: 901px) {
+  .split-rsvp .rsvp-wrap { order: 2; }
+  .split-rsvp > img { order: 1; }
+}
+.rsvp-honeypot {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
 .split.reverse { direction: rtl; }
 .split.reverse > * { direction: ltr; }
 .divider {

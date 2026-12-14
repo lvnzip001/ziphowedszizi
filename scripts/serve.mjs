@@ -32,8 +32,12 @@ async function proxyApi(request, response, pathname) {
   const fn = apiRoutes[pathname] || pathname.replace(/^\/api\//, '');
   const upstream = new URL(fn, functionsOrigin);
   const requestHeaders = new Headers();
+  const skipRequestHeaders = new Set([
+    'host', 'connection', 'content-length', 'expect', 'upgrade', 'te', 'trailer', 'transfer-encoding',
+  ]);
   for (const [key, value] of Object.entries(request.headers)) {
-    if (value && !['host', 'connection', 'content-length'].includes(key)) requestHeaders.set(key, value);
+    if (!value || skipRequestHeaders.has(key.toLowerCase())) continue;
+    requestHeaders.set(key, Array.isArray(value) ? value.join(', ') : value);
   }
   const requestOrigin = request.headers.origin || `http://127.0.0.1:${port}`;
   requestHeaders.set('origin', requestOrigin);

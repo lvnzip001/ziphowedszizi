@@ -52,8 +52,8 @@ function renderRows(rows) {
     tr.className = struck(row) ? 'desk-row-struck' : '';
     const name = document.createElement('td');
     name.textContent = row.fullName;
-    const email = document.createElement('td');
-    email.textContent = row.email;
+    const phone = document.createElement('td');
+    phone.textContent = row.cellphone || row.email || '—';
     const response = document.createElement('td');
     if (!row.attending) response.textContent = 'Declined';
     else if (row.cancelled) response.textContent = 'Cancelled';
@@ -96,7 +96,7 @@ function renderRows(rows) {
       }
     });
     actions.append(toggle);
-    tr.append(name, email, response, menu, dietary, actions);
+    tr.append(name, phone, response, menu, dietary, actions);
     listBody.append(tr);
   });
   if (counts) {

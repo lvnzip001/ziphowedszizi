@@ -1,5 +1,6 @@
 export function renderRsvpThankYou(container, entry) {
   if (!container || !entry) return;
+  const phone = entry.cellphone || entry.email || '';
   container.replaceChildren();
   const title = document.createElement('p');
   title.className = 'rsvp-thankyou-lead';
@@ -10,12 +11,12 @@ export function renderRsvpThankYou(container, entry) {
   card.className = 'rsvp-thankyou-card';
   const rows = [
     ['Name', entry.fullName],
-    ['Email', entry.email],
+    ['Cellphone', phone],
     ['Response', entry.attending ? 'Joyfully accepts' : 'Regretfully declines'],
   ];
   if (entry.attending && entry.starter) rows.push(['Starter', entry.starter]);
   if (entry.attending && entry.mains) rows.push(['Main course', entry.mains]);
-  rows.push(['Dietary', entry.dietary || 'none']);
+  if (entry.attending) rows.push(['Dietary', entry.dietary || 'none']);
   if (entry.message) rows.push(['Message', entry.message]);
   rows.forEach(([label, value]) => {
     const dt = document.createElement('dt');
@@ -26,7 +27,7 @@ export function renderRsvpThankYou(container, entry) {
   });
   const note = document.createElement('p');
   note.className = 'rsvp-thankyou-note';
-  note.textContent = 'If anything changes, you can update your response with the same email.';
+  note.textContent = 'If anything changes, you can update your response using the same cellphone number.';
   const again = document.createElement('button');
   again.type = 'button';
   again.className = 'btn-elegant ghost rsvp-thankyou-again';

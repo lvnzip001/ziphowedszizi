@@ -306,15 +306,26 @@
       var rsvpMenu = rsvpForm.querySelector("#rsvp-menu");
       var menuChoices = rsvpMenu.querySelectorAll("select");
       var dietary = rsvpForm.querySelector("#dietary");
+      var dietaryWrap = rsvpForm.querySelector("#rsvp-dietary-wrap");
       var submitButton = rsvpForm.querySelector(".form-submit");
 
       function updateRsvpForm() {
         var declining = attendingSelect.value === "no";
         rsvpMenu.hidden = declining;
+        if (dietaryWrap) dietaryWrap.hidden = declining;
         menuChoices.forEach(function (choice) {
           choice.disabled = declining;
+          if (declining) choice.removeAttribute("required");
+          else choice.setAttribute("required", "");
         });
-        dietary.setCustomValidity(dietary.value.trim() ? "" : "Enter your dietary requirements or type none.");
+        if (declining) {
+          dietary.removeAttribute("required");
+          dietary.value = "";
+          dietary.setCustomValidity("");
+        } else {
+          dietary.setAttribute("required", "");
+          dietary.setCustomValidity(dietary.value.trim() ? "" : "Enter your dietary requirements or type none.");
+        }
         submitButton.disabled = !rsvpForm.matches(":valid");
       }
       rsvpForm.addEventListener("input", updateRsvpForm);

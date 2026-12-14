@@ -31,11 +31,11 @@ if (form) {
     const attending = form.querySelector('#attending').value;
     const payload = {
       fullName: form.querySelector('#full-name').value,
-      email: form.querySelector('#email').value,
+      cellphone: form.querySelector('#cellphone').value,
       attending,
       starter: attending === 'yes' ? form.querySelector('#starter').value : '',
       mains: attending === 'yes' ? form.querySelector('#mains').value : '',
-      dietary: form.querySelector('#dietary').value,
+      dietary: attending === 'yes' ? form.querySelector('#dietary').value : '',
       message: form.querySelector('#message').value,
       website: form.querySelector('#website')?.value || '',
     };
@@ -50,7 +50,7 @@ if (form) {
       if (!response.ok) throw new Error(result.message || 'We could not save your RSVP.');
       const entry = result.entry || {
         fullName: payload.fullName,
-        email: payload.email,
+        cellphone: payload.cellphone,
         attending: attending === 'yes',
         starter: payload.starter || null,
         mains: payload.mains || null,

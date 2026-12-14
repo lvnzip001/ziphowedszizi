@@ -49,14 +49,14 @@ Deno.serve(async (request) => {
   if (action === 'list') {
     const { data, error } = await client
       .from('wedding_rsvps')
-      .select('id, full_name, email, attending, starter, mains, dietary, message, cancelled, created_at, updated_at')
+      .select('id, full_name, cellphone, attending, starter, mains, dietary, message, cancelled, created_at, updated_at')
       .order('created_at', { ascending: false });
     if (error) return json({ message: 'Could not load responses.' }, 503);
     return json({
       rows: (data || []).map((row) => ({
         id: row.id,
         fullName: row.full_name,
-        email: row.email,
+        cellphone: row.cellphone,
         attending: row.attending,
         starter: row.starter,
         mains: row.mains,

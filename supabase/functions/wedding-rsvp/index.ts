@@ -36,22 +36,35 @@ function clean(text: unknown, max: number) {
   return value;
 }
 
+function phoneDigits(phone: string) {
+  return phone.replace(/\D/g, '');
+}
+
 function validate(body: Record<string, unknown>) {
   if (clean(body.website, 200)) throw new Error('Could not send your RSVP. Please try again.');
   const fullName = clean(body.fullName, 200);
-  const email = clean(body.email, 320).toLowerCase();
+  const cellphone = clean(body.cellphone ?? body.phone, 32);
   const attendingRaw = clean(body.attending, 8);
   if (!fullName) throw new Error('Enter your full name.');
-  if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) throw new Error('Enter a valid email address.');
+  const digits = phoneDigits(cellphone);
+  if (digits.length < 8 || digits.length > 15) throw new Error('Enter a valid cellphone number.');
   if (attendingRaw !== 'yes' && attendingRaw !== 'no') throw new Error('Choose whether you are attending.');
   const attending = attendingRaw === 'yes';
   const starter = attending ? clean(body.starter, 500) : '';
   const mains = attending ? clean(body.mains, 500) : '';
-  const dietary = clean(body.dietary, 2000);
+  const dietary = attending ? clean(body.dietary, 2000) : '';
   const message = clean(body.message, 4000);
-  if (!dietary) throw new Error('Enter your dietary requirements or type none.');
+  if (attending && !dietary) throw new Error('Enter your dietary requirements or type none.');
   if (attending && (!starter || !mains)) throw new Error('Choose your starter and main course.');
-  return { fullName, email, attending, starter: attending ? starter : null, mains: attending ? mains : null, dietary, message: message || null };
+  return {
+    fullName,
+    cellphone,
+    attending,
+    starter: attending ? starter : null,
+    mains: attending ? mains : null,
+    dietary: attending ? dietary : '',
+    message: message || null,
+  };
 }
 
 Deno.serve(async (request) => {
@@ -76,7 +89,7 @@ Deno.serve(async (request) => {
     const client = db();
     const { data, error } = await client.rpc('save_wedding_rsvp', {
       p_full_name: fields.fullName,
-      p_email: fields.email,
+      p_cellphone: fields.cellphone,
       p_attending: fields.attending,
       p_starter: fields.starter,
       p_mains: fields.mains,
@@ -84,20 +97,20 @@ Deno.serve(async (request) => {
       p_message: fields.message,
     });
     if (error) throw error;
-  return json({
-    saved: true,
-    id: data,
-    message: 'Thank you for your response.',
-    entry: {
-      fullName: fields.fullName,
-      email: fields.email,
-      attending: fields.attending,
-      starter: fields.starter,
-      mains: fields.mains,
-      dietary: fields.dietary,
-      message: fields.message,
-    },
-  }, 201);
+    return json({
+      saved: true,
+      id: data,
+      message: 'Thank you for your response.',
+      entry: {
+        fullName: fields.fullName,
+        cellphone: fields.cellphone,
+        attending: fields.attending,
+        starter: fields.starter,
+        mains: fields.mains,
+        dietary: fields.dietary,
+        message: fields.message,
+      },
+    }, 201);
   } catch {
     return json({ message: 'We could not save your RSVP. Please try again in a moment.' }, 503);
   }
