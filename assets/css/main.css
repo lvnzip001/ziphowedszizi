@@ -697,6 +697,15 @@ html:has(.wedding-intro[open]) { overflow: hidden; }
 }
 @keyframes wedding-film-progress { from { transform: scaleX(0); } }
 
+@media (prefers-reduced-motion: reduce) {
+  .wedding-intro.intro-playing,
+  .wedding-intro.intro-playing::backdrop,
+  .wedding-intro.intro-playing :is(.intro-gate-content, .wedding-intro-photos, .intro-scene, .intro-scene img, .intro-scene figcaption),
+  .wedding-intro.intro-playing .intro-proposal::before { animation: none; }
+  .intro-playing :is(.intro-gate-content, .intro-previous figcaption) { visibility: hidden; }
+  .intro-playing .intro-proposal::before { opacity: 0; }
+}
+
 @media (max-width: 640px) and (orientation: portrait) {
   .intro-scene figcaption {
     padding: 0 1.25rem calc(6rem + env(safe-area-inset-bottom));

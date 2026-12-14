@@ -205,9 +205,11 @@
     }, { signal });
 
     var weddingIntro = document.querySelector(".wedding-intro");
-    if (weddingIntro && weddingIntro.showModal && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    var replayWeddingIntro = new URLSearchParams(window.location.search).get("intro") === "1";
+    var allowAutomaticIntro = window.location.hash !== "#hero" && !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (weddingIntro && weddingIntro.showModal && (replayWeddingIntro || allowAutomaticIntro)) {
       try {
-        if (!sessionStorage.getItem("wedding-premiere-seen")) {
+        if (replayWeddingIntro || !sessionStorage.getItem("wedding-premiere-seen")) {
           var introScenes = Array.from(weddingIntro.querySelectorAll(".intro-scene"));
           var sceneStarts = introScenes.map(function (scene) { return Number(scene.dataset.start); });
           var introDuration = Number(weddingIntro.dataset.duration);
