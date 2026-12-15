@@ -40,7 +40,7 @@ function renderRows(rows) {
   if (!rows.length) {
     const tr = document.createElement('tr');
     const td = document.createElement('td');
-    td.colSpan = 6;
+    td.colSpan = 7;
     td.className = 'desk-empty';
     td.textContent = 'No responses yet.';
     tr.append(td);
@@ -67,6 +67,9 @@ function renderRows(rows) {
     }
     const dietary = document.createElement('td');
     dietary.textContent = row.dietary || '—';
+    const messageCell = document.createElement('td');
+    messageCell.className = 'desk-message';
+    messageCell.textContent = row.message?.trim() ? row.message.trim() : '—';
     const actions = document.createElement('td');
     actions.className = 'desk-actions';
     const toggle = document.createElement('button');
@@ -96,7 +99,7 @@ function renderRows(rows) {
       }
     });
     actions.append(toggle);
-    tr.append(name, phone, response, menu, dietary, actions);
+    tr.append(name, phone, response, menu, dietary, messageCell, actions);
     listBody.append(tr);
   });
   if (counts) {

@@ -1388,6 +1388,12 @@ body.modal-open { overflow: hidden; }
 }
 .desk-table tr:last-child td { border-bottom: none; }
 .desk-menu { max-width: 16rem; }
+.desk-message {
+  max-width: 14rem;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-size: 0.9rem;
+}
 .desk-row-struck td {
   text-decoration: line-through;
   text-decoration-color: rgba(58, 46, 34, 0.45);
