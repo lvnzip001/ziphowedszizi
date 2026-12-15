@@ -1361,6 +1361,14 @@ body.modal-open { overflow: hidden; }
   color: rgba(58, 46, 34, 0.78);
 }
 .desk-toolbar-actions { display: flex; flex-wrap: wrap; gap: 0.55rem; }
+.desk-page #desk-refresh {
+  color: #000;
+  border-color: rgba(0, 0, 0, 0.35);
+}
+.desk-page #desk-refresh:hover {
+  color: var(--white);
+  border-color: var(--gold);
+}
 .desk-table-wrap {
   overflow-x: auto;
   border: 1px solid var(--line);
