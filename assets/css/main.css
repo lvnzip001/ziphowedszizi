@@ -1293,7 +1293,8 @@ body.modal-open { overflow: hidden; }
 .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; }
 @media (max-width: 560px) { .two-col { grid-template-columns: 1fr; } }
 .form-submit { width: 100%; justify-content: center; margin-top: 0.5rem; }
-.form-submit:disabled { cursor: not-allowed; opacity: 0.55; }
+.form-submit:disabled,
+.form-submit.is-busy { cursor: wait; opacity: 0.7; }
 .rsvp-thankyou:not([hidden]) {
   background: var(--champagne-soft);
   color: var(--espresso);

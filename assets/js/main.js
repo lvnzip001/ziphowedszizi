@@ -301,7 +301,7 @@
       }
     }
 
-    /* RSVP field visibility and validation */
+    /* RSVP field visibility and validation (disabled + not required when declining — iOS Chrome ignores hidden required fields poorly) */
     var rsvpForm = document.querySelector("#rsvp-form");
     if (rsvpForm) {
       var attendingSelect = rsvpForm.querySelector("#attending");
@@ -309,7 +309,6 @@
       var menuChoices = rsvpMenu.querySelectorAll("select");
       var dietary = rsvpForm.querySelector("#dietary");
       var dietaryWrap = rsvpForm.querySelector("#rsvp-dietary-wrap");
-      var submitButton = rsvpForm.querySelector(".form-submit");
 
       function updateRsvpForm() {
         var declining = attendingSelect.value === "no";
@@ -317,24 +316,28 @@
         if (dietaryWrap) dietaryWrap.hidden = declining;
         menuChoices.forEach(function (choice) {
           choice.disabled = declining;
-          if (declining) choice.removeAttribute("required");
-          else choice.setAttribute("required", "");
+          if (declining) {
+            choice.removeAttribute("required");
+            choice.value = "";
+          } else {
+            choice.setAttribute("required", "");
+          }
         });
-        if (declining) {
-          dietary.removeAttribute("required");
-          dietary.value = "";
-          dietary.setCustomValidity("");
-        } else {
-          dietary.setAttribute("required", "");
-          dietary.setCustomValidity(dietary.value.trim() ? "" : "Enter your dietary requirements or type none.");
+        if (dietary) {
+          dietary.disabled = declining;
+          if (declining) {
+            dietary.removeAttribute("required");
+            dietary.value = "";
+            dietary.setCustomValidity("");
+          } else {
+            dietary.setAttribute("required", "");
+          }
         }
-        submitButton.disabled = !rsvpForm.matches(":valid");
       }
       rsvpForm.addEventListener("input", updateRsvpForm);
       rsvpForm.addEventListener("change", updateRsvpForm);
       window.addEventListener("pageshow", updateRsvpForm, { signal });
       updateRsvpForm();
-
     }
   }
   /* Keep this player outside the replaceable page content. */
