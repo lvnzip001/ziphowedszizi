@@ -591,6 +591,11 @@ html:has(.wedding-intro[open]) { overflow: hidden; }
   --film-from: scale(1.13);
   --film-to: scale(1.01);
 }
+.intro-jet-ski {
+  --film-focus: 61% 77%;
+  --film-from: scale(1.02);
+  --film-to: scale(1.1) translateX(-1%);
+}
 .intro-desert {
   --film-focus: 52% 58%;
   --film-from: scale(1.04);
@@ -614,6 +619,8 @@ html:has(.wedding-intro[open]) { overflow: hidden; }
   --film-to: scale(1.02);
 }
 .intro-scenic .intro-pair-frames > :last-child { --film-focus: 50% 67%; }
+.intro-milestones .intro-pair-frames > :first-child { --film-focus: 54% 38%; }
+.intro-milestones .intro-pair-frames > :last-child { --film-focus: 52% 48%; }
 .intro-weddings { --film-transition: wedding-film-aperture; }
 .intro-proposal { --film-focus: 50% 57%; }
 .intro-proposal.intro-current::before {
@@ -711,12 +718,22 @@ html:has(.wedding-intro[open]) { overflow: hidden; }
     padding: 0 1.25rem calc(6rem + env(safe-area-inset-bottom));
     text-align: center;
   }
-  .intro-opening { align-items: end; --film-focus: 50% 50%; }
-  .intro-opening > img { left: 0; width: 100%; }
-  .intro-opening::after {
-    background: linear-gradient(0deg, rgb(24 18 16 / 96%), rgb(24 18 16 / 48%) 31%, transparent 57%);
+  .intro-opening {
+    --film-focus: 50% 52%;
+    --film-from: scale(1.035);
+    --film-to: scale(1);
+    align-items: end;
+    background: #181210;
   }
-  .intro-opening figcaption strong { font-size: clamp(3rem, 13vw, 5rem); }
+  .intro-opening > img {
+    inset: 0 0 auto;
+    width: 100%;
+    height: min(86%, 153vw);
+    mask-image: linear-gradient(#000 70%, transparent);
+  }
+  .intro-opening::after { display: none; }
+  .intro-opening figcaption { padding-bottom: calc(clamp(6rem, 15vh, 9rem) + env(safe-area-inset-bottom)); }
+  .intro-opening figcaption strong { font-size: clamp(2.75rem, 11.5vw, 4.75rem); }
   .intro-proposal > img { height: 75%; object-fit: contain; }
   .intro-proposal { --film-to: scale(1.06); }
   .intro-pair-frames {
