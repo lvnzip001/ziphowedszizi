@@ -1,124 +1,128 @@
 import { weddingPost } from './wedding-api.mjs';
 import { renderRsvpThankYou, storeRsvpThankYou, readRsvpThankYou } from './rsvp-thankyou.mjs';
 
-const form = document.querySelector('#rsvp-form');
-const success = document.querySelector('#rsvp-success');
-
-function showStoredThankYou() {
-  const entry = readRsvpThankYou();
-  if (entry) renderRsvpThankYou(success, entry);
-}
-
-/** Keep constraints aligned with visible fields before validity checks (mobile Safari/Chrome differ on hidden required). */
-function syncRsvpConstraints(targetForm) {
-  const attending = targetForm.querySelector('#attending')?.value;
-  const declining = attending === 'no';
-  const menu = targetForm.querySelector('#rsvp-menu');
-  const dietary = targetForm.querySelector('#dietary');
-  const dietaryWrap = targetForm.querySelector('#rsvp-dietary-wrap');
-  if (menu) menu.hidden = declining;
-  if (dietaryWrap) dietaryWrap.hidden = declining;
-  menu?.querySelectorAll('select').forEach((select) => {
-    select.disabled = declining;
-    if (declining) {
-      select.removeAttribute('required');
-    } else {
-      select.setAttribute('required', '');
-    }
-  });
-  if (dietary) {
-    dietary.disabled = declining;
-    if (declining) {
-      dietary.removeAttribute('required');
-      dietary.setCustomValidity('');
-    } else {
-      dietary.setAttribute('required', '');
-      const empty = !dietary.value.trim();
-      dietary.setCustomValidity(empty ? 'Enter your dietary requirements or type none.' : '');
-    }
-  }
-}
-
-function setSubmitBusy(button, busy) {
-  if (!button) return;
-  button.disabled = busy;
-  button.classList.toggle('is-busy', busy);
-  button.setAttribute('aria-busy', busy ? 'true' : 'false');
-}
-
-const currentUrl = new URL(window.location.href);
-if (currentUrl.searchParams.get('rsvp') === 'sent') {
-  showStoredThankYou();
-  if (success?.hidden) {
-    success.textContent = 'Thank you for submitting your response.';
-    success.hidden = false;
-  }
-  currentUrl.searchParams.delete('rsvp');
-  window.history.replaceState(window.history.state, '', currentUrl.href);
-  success?.focus();
-}
-
-if (form) {
+export function initializeRsvpForm(form, signal) {
+  const success = document.querySelector('#rsvp-success');
   const notice = document.querySelector('#rsvp-error');
   const submitButton = form.querySelector('.form-submit');
-  const defaultSubmitLabel = submitButton?.textContent || 'Send RSVP';
+  const defaultSubmitLabel = submitButton.textContent;
+  const fullName = form.querySelector('#full-name');
+  const cellphone = form.querySelector('#cellphone');
+  const attending = form.querySelector('#attending');
+  const starter = form.querySelector('#starter');
+  const mains = form.querySelector('#mains');
+  const dietary = form.querySelector('#dietary');
+  const menu = form.querySelector('#rsvp-menu');
+  const dietaryWrap = form.querySelector('#rsvp-dietary-wrap');
 
-  form.addEventListener('submit', async (event) => {
+  function syncConstraints() {
+    const declining = attending.value === 'no';
+    menu.hidden = declining;
+    dietaryWrap.hidden = declining;
+    for (const field of [starter, mains, dietary]) {
+      field.disabled = declining;
+      field.required = !declining;
+      if (declining) field.value = '';
+    }
+    dietary.setCustomValidity(!declining && !dietary.value.trim()
+      ? 'Enter your dietary requirements or type none.'
+      : '');
+  }
+
+  function setBusy(busy) {
+    submitButton.disabled = busy;
+    submitButton.classList.toggle('is-busy', busy);
+    submitButton.setAttribute('aria-busy', String(busy));
+    submitButton.textContent = busy ? 'Sending…' : defaultSubmitLabel;
+  }
+
+  function setSentUrl(sent) {
+    const url = new URL(location.href);
+    if (sent) url.searchParams.set('rsvp', 'sent');
+    else url.searchParams.delete('rsvp');
+    history.replaceState(history.state, '', url.href);
+  }
+
+  function showThankYou(entry) {
+    form.hidden = true;
+    renderRsvpThankYou(success, entry, function () {
+      setSentUrl(false);
+      success.hidden = true;
+      success.replaceChildren();
+      form.reset();
+      syncConstraints();
+      form.hidden = false;
+      fullName.focus();
+    });
+    success.focus();
+  }
+
+  form.noValidate = true;
+  form.addEventListener('input', syncConstraints, { signal });
+  form.addEventListener('change', syncConstraints, { signal });
+  window.addEventListener('pageshow', syncConstraints, { signal });
+  form.addEventListener('submit', async function (event) {
     event.preventDefault();
-    syncRsvpConstraints(form);
-    if (!form.reportValidity()) return;
+    if (submitButton.disabled) return;
+    syncConstraints();
+    notice.hidden = true;
+    notice.textContent = '';
+    if (!form.reportValidity()) {
+      notice.textContent = form.querySelector(':invalid')?.validationMessage || 'Check the required fields and try again.';
+      notice.hidden = false;
+      return;
+    }
 
-    const attending = form.querySelector('#attending').value;
     const payload = {
-      fullName: form.querySelector('#full-name').value,
-      cellphone: form.querySelector('#cellphone').value,
-      attending,
-      starter: attending === 'yes' ? form.querySelector('#starter').value : '',
-      mains: attending === 'yes' ? form.querySelector('#mains').value : '',
-      dietary: attending === 'yes' ? form.querySelector('#dietary').value : '',
+      fullName: fullName.value,
+      cellphone: cellphone.value,
+      attending: attending.value,
+      starter: starter.value,
+      mains: mains.value,
+      dietary: dietary.value,
       message: form.querySelector('#message').value,
       website: form.querySelector('[name="website"]')?.value || '',
     };
 
-    setSubmitBusy(submitButton, true);
-    if (submitButton) submitButton.textContent = 'Sending…';
-    if (notice) {
-      notice.hidden = true;
-      notice.textContent = '';
-    }
-
+    setBusy(true);
+    let entry;
     try {
       const response = await weddingPost('rsvp', payload);
       const result = await response.json().catch(() => ({}));
-      if (!response.ok) throw new Error(result.message || 'We could not save your RSVP.');
-      const entry = result.entry || {
-        fullName: payload.fullName,
-        cellphone: payload.cellphone,
-        attending: attending === 'yes',
-        starter: payload.starter || null,
-        mains: payload.mains || null,
-        dietary: payload.dietary,
-        message: payload.message || null,
-      };
-      storeRsvpThankYou(entry);
-      form.hidden = true;
-      renderRsvpThankYou(success, entry);
-      success?.focus();
-      const url = new URL(location.href);
-      url.searchParams.set('rsvp', 'sent');
-      history.replaceState(history.state, '', url.href);
-    } catch (error) {
-      const timedOut = error?.name === 'AbortError' || error?.name === 'TimeoutError';
-      if (notice) {
-        notice.hidden = false;
-        notice.textContent = timedOut
-          ? 'That took too long. Check your connection and try again.'
-          : (error.message || 'We could not save your RSVP. Please try again.');
-        notice.focus();
+      if (signal.aborted) return;
+      if (!response.ok || result.saved !== true || !result.entry) {
+        throw new Error(result.message || 'We could not verify that your RSVP was saved. Please try again.');
       }
-      form.hidden = false;
-      setSubmitBusy(submitButton, false);
-      if (submitButton) submitButton.textContent = defaultSubmitLabel;
+      entry = result.entry;
+    } catch (error) {
+      if (signal.aborted) return;
+      const timedOut = error?.name === 'AbortError' || error?.name === 'TimeoutError';
+      notice.textContent = timedOut
+        ? 'That took too long. Check your connection and try again.'
+        : (error.message || 'We could not save your RSVP. Please try again.');
+      notice.hidden = false;
+      notice.focus();
+      return;
+    } finally {
+      if (!signal.aborted) setBusy(false);
     }
-  });
+    storeRsvpThankYou(entry);
+    showThankYou(entry);
+    setSentUrl(true);
+  }, { signal });
+
+  syncConstraints();
+  setBusy(false);
+
+  const url = new URL(location.href);
+  if (url.searchParams.get('rsvp') === 'sent') {
+    const entry = readRsvpThankYou();
+    if (entry) showThankYou(entry);
+    else {
+      success.textContent = 'Thank you for submitting your response.';
+      success.hidden = false;
+      success.focus();
+    }
+    setSentUrl(false);
+  }
 }

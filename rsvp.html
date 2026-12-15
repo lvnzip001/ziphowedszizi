@@ -116,7 +116,7 @@
               <textarea id="message" name="Message" rows="3" placeholder="Well wishes, song requests, anything at all"></textarea>
             </div>
 
-            <button type="submit" class="btn-elegant solid form-submit">Send RSVP</button>
+            <button type="submit" class="btn-elegant solid form-submit" disabled>Send RSVP</button>
           </form>
           </div>
           <img src="assets/img/gallery-1.jpg" alt="Zipho and Zizi" data-aos="fade-right">
@@ -156,12 +156,6 @@
   </footer>
 
   <a href="#" class="scroll-top"><i class="bi bi-arrow-up"></i></a>
-  <script>
-    document.querySelector('[data-rsvp-form]')?.addEventListener('submit', function (event) {
-      event.preventDefault();
-    }, { capture: true });
-  </script>
-  <script src="assets/js/main.js?v=wedding-rsvp-mobile"></script>
-  <script type="module" src="assets/js/rsvp.mjs?v=5"></script>
+  <script src="assets/js/main.js?v=wedding-rsvp-navigation"></script>
 </body>
 </html>

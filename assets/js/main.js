@@ -301,43 +301,16 @@
       }
     }
 
-    /* RSVP field visibility and validation (disabled + not required when declining — iOS Chrome ignores hidden required fields poorly) */
-    var rsvpForm = document.querySelector("#rsvp-form");
+    const rsvpForm = document.querySelector("#rsvp-form");
     if (rsvpForm) {
-      var attendingSelect = rsvpForm.querySelector("#attending");
-      var rsvpMenu = rsvpForm.querySelector("#rsvp-menu");
-      var menuChoices = rsvpMenu.querySelectorAll("select");
-      var dietary = rsvpForm.querySelector("#dietary");
-      var dietaryWrap = rsvpForm.querySelector("#rsvp-dietary-wrap");
-
-      function updateRsvpForm() {
-        var declining = attendingSelect.value === "no";
-        rsvpMenu.hidden = declining;
-        if (dietaryWrap) dietaryWrap.hidden = declining;
-        menuChoices.forEach(function (choice) {
-          choice.disabled = declining;
-          if (declining) {
-            choice.removeAttribute("required");
-            choice.value = "";
-          } else {
-            choice.setAttribute("required", "");
-          }
-        });
-        if (dietary) {
-          dietary.disabled = declining;
-          if (declining) {
-            dietary.removeAttribute("required");
-            dietary.value = "";
-            dietary.setCustomValidity("");
-          } else {
-            dietary.setAttribute("required", "");
-          }
-        }
-      }
-      rsvpForm.addEventListener("input", updateRsvpForm);
-      rsvpForm.addEventListener("change", updateRsvpForm);
-      window.addEventListener("pageshow", updateRsvpForm, { signal });
-      updateRsvpForm();
+      import("./rsvp.mjs?v=wedding-rsvp-navigation").then(function (module) {
+        if (!signal.aborted) module.initializeRsvpForm(rsvpForm, signal);
+      }).catch(function () {
+        if (signal.aborted) return;
+        const notice = document.querySelector("#rsvp-error");
+        notice.textContent = "The RSVP form could not load. Refresh the page and try again.";
+        notice.hidden = false;
+      });
     }
   }
   /* Keep this player outside the replaceable page content. */

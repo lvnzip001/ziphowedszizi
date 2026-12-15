@@ -1,4 +1,4 @@
-export function renderRsvpThankYou(container, entry) {
+export function renderRsvpThankYou(container, entry, onAgain) {
   if (!container || !entry) return;
   const phone = entry.cellphone || entry.email || '';
   container.replaceChildren();
@@ -32,15 +32,7 @@ export function renderRsvpThankYou(container, entry) {
   again.type = 'button';
   again.className = 'btn-elegant ghost rsvp-thankyou-again';
   again.textContent = 'Send another response';
-  again.addEventListener('click', () => {
-    container.hidden = true;
-    container.replaceChildren();
-    const form = document.querySelector('#rsvp-form');
-    if (form) {
-      form.hidden = false;
-      form.querySelector('#full-name')?.focus();
-    }
-  });
+  again.addEventListener('click', onAgain);
   container.append(title, card, note, again);
   container.hidden = false;
 }
