@@ -406,7 +406,10 @@
           (event.navigationType === "traverse" && !event.destination.sameDocument) ||
           destination.origin !== window.location.origin || !weddingPaths.has(destination.pathname)) return;
 
+      const openRsvpAtTop = event.navigationType === "push" &&
+        destination.pathname === "/rsvp.html" && !destination.hash;
       event.intercept({
+        scroll: openRsvpAtTop ? "manual" : "after-transition",
         async handler() {
           try {
             const response = await fetch(destination, { signal: event.signal });
@@ -426,6 +429,7 @@
             document.body.prepend(...nextContent);
             document.body.className = nextPage.body.className;
             document.title = nextPage.title;
+            if (openRsvpAtTop) window.scrollTo({ top: 0, left: 0, behavior: "instant" });
             initializePage(pageController.signal);
             updateSoundControls();
           } catch (error) {
