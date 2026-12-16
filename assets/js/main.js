@@ -303,7 +303,7 @@
 
     const rsvpForm = document.querySelector("#rsvp-form");
     if (rsvpForm) {
-      import("./rsvp.mjs?v=wedding-rsvp-navigation").then(function (module) {
+      import("./rsvp.mjs?v=wedding-rsvp-name-fields").then(function (module) {
         if (!signal.aborted) module.initializeRsvpForm(rsvpForm, signal);
       }).catch(function () {
         if (signal.aborted) return;
@@ -406,10 +406,9 @@
           (event.navigationType === "traverse" && !event.destination.sameDocument) ||
           destination.origin !== window.location.origin || !weddingPaths.has(destination.pathname)) return;
 
-      const openRsvpAtTop = event.navigationType === "push" &&
-        destination.pathname === "/rsvp.html" && !destination.hash;
+      const openAtTop = event.navigationType === "push" && !destination.hash;
       event.intercept({
-        scroll: openRsvpAtTop ? "manual" : "after-transition",
+        scroll: openAtTop ? "manual" : "after-transition",
         async handler() {
           try {
             const response = await fetch(destination, { signal: event.signal });
@@ -429,7 +428,7 @@
             document.body.prepend(...nextContent);
             document.body.className = nextPage.body.className;
             document.title = nextPage.title;
-            if (openRsvpAtTop) window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+            if (openAtTop) window.scrollTo({ top: 0, left: 0, behavior: "instant" });
             initializePage(pageController.signal);
             updateSoundControls();
           } catch (error) {

@@ -1,4 +1,4 @@
-import { WEDDING_CONFIG } from './wedding-config.mjs';
+import { WEDDING_CONFIG } from './wedding-config.mjs?v=wedding-rsvp-module';
 
 /** Same-origin /api/* — Vercel rewrites and `npm run serve` proxy to Supabase. */
 export function weddingApiUrl(pathKey) {

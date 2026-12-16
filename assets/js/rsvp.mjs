@@ -1,12 +1,13 @@
-import { weddingPost } from './wedding-api.mjs';
-import { renderRsvpThankYou, storeRsvpThankYou, readRsvpThankYou } from './rsvp-thankyou.mjs';
+import { weddingPost } from './wedding-api.mjs?v=wedding-rsvp-module';
+import { renderRsvpThankYou, storeRsvpThankYou, readRsvpThankYou } from './rsvp-thankyou.mjs?v=wedding-rsvp-module';
 
 export function initializeRsvpForm(form, signal) {
   const success = document.querySelector('#rsvp-success');
   const notice = document.querySelector('#rsvp-error');
   const submitButton = form.querySelector('.form-submit');
   const defaultSubmitLabel = submitButton.textContent;
-  const fullName = form.querySelector('#full-name');
+  const givenName = form.querySelector('#given-name');
+  const surname = form.querySelector('#surname');
   const cellphone = form.querySelector('#cellphone');
   const attending = form.querySelector('#attending');
   const starter = form.querySelector('#starter');
@@ -16,6 +17,8 @@ export function initializeRsvpForm(form, signal) {
   const dietaryWrap = form.querySelector('#rsvp-dietary-wrap');
 
   function syncConstraints() {
+    const fullName = `${givenName.value.trim()} ${surname.value.trim()}`;
+    surname.setCustomValidity(fullName.length > 200 ? 'Name and surname must fit within 200 characters combined.' : '');
     const declining = attending.value === 'no';
     menu.hidden = declining;
     dietaryWrap.hidden = declining;
@@ -27,6 +30,7 @@ export function initializeRsvpForm(form, signal) {
     dietary.setCustomValidity(!declining && !dietary.value.trim()
       ? 'Enter your dietary requirements or type none.'
       : '');
+    return fullName;
   }
 
   function setBusy(busy) {
@@ -52,7 +56,7 @@ export function initializeRsvpForm(form, signal) {
       form.reset();
       syncConstraints();
       form.hidden = false;
-      fullName.focus();
+      givenName.focus();
     });
     success.focus();
   }
@@ -64,7 +68,7 @@ export function initializeRsvpForm(form, signal) {
   form.addEventListener('submit', async function (event) {
     event.preventDefault();
     if (submitButton.disabled) return;
-    syncConstraints();
+    const fullName = syncConstraints();
     notice.hidden = true;
     notice.textContent = '';
     if (!form.reportValidity()) {
@@ -74,7 +78,7 @@ export function initializeRsvpForm(form, signal) {
     }
 
     const payload = {
-      fullName: fullName.value,
+      fullName,
       cellphone: cellphone.value,
       attending: attending.value,
       starter: starter.value,

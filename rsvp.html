@@ -67,13 +67,18 @@
             <input type="text" class="rsvp-honeypot" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
             <div class="two-col">
               <div class="form-row">
-                <label for="full-name">Full name</label>
-                <input type="text" id="full-name" name="Full name" pattern=".*\S.*" required>
+                <label for="given-name">Name</label>
+                <input type="text" id="given-name" name="given-name" autocomplete="given-name" pattern=".*\S.*" required>
               </div>
               <div class="form-row">
-                <label for="cellphone">Cellphone number</label>
-                <input type="tel" id="cellphone" name="cellphone" required autocomplete="tel" inputmode="tel" placeholder="e.g. 082 123 4567" maxlength="32">
+                <label for="surname">Surname</label>
+                <input type="text" id="surname" name="family-name" autocomplete="family-name" pattern=".*\S.*" required>
               </div>
+            </div>
+
+            <div class="form-row">
+              <label for="cellphone">Cellphone number</label>
+              <input type="tel" id="cellphone" name="cellphone" required autocomplete="tel" inputmode="tel" placeholder="e.g. 082 123 4567" maxlength="32">
             </div>
 
             <div class="form-row">
@@ -156,6 +161,6 @@
   </footer>
 
   <a href="#" class="scroll-top"><i class="bi bi-arrow-up"></i></a>
-  <script src="assets/js/main.js?v=wedding-rsvp-top"></script>
+  <script src="assets/js/main.js?v=wedding-rsvp-name-fields"></script>
 </body>
 </html>
